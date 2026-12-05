@@ -69,7 +69,7 @@ Open <https://isaacbh1.github.io/qcm/> in Edge, Chrome, or Firefox.
 1. On GitHub, click **Code → Download ZIP**, then extract the ZIP.
 2. Open the extracted folder and double-click `index.html`.
 3. If Windows asks which app to use, choose Edge, Chrome, or Firefox.
-4. Optional: right-click `index.html` → **Show more options** → **Send to** → **Desktop (create shortcut)**.
+4. Optional: create a desktop shortcut. On Windows 11: right-click `index.html` → **Show more options** → **Send to** → **Desktop (create shortcut)**. On Windows 10: right-click `index.html` → **Send to** → **Desktop (create shortcut)**.
 
 Keep `index.html`, `style.css`, `app.js`, `icon.png`, and the `fonts` folder together. Do not run `install.sh` on Windows — `install.sh` and the `qcm` command are Linux-only.
 
