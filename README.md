@@ -3,6 +3,8 @@
 A lightweight, offline QCM (multiple-choice quiz) app with a notebook-style interface.  
 Plain HTML, CSS, and JavaScript — no server, no build step.
 
+**Live app:** https://isaacbh1.github.io/qcm/
+
 ## Screenshots
 
 <p align="center">
