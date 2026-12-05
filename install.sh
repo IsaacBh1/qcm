@@ -8,7 +8,7 @@ BIN="$HOME/.local/bin"
 
 mkdir -p "$APP" "$BIN"
 if [ "$SRC" != "$APP" ]; then
-  cp -r "$SRC/index.html" "$SRC/style.css" "$SRC/app.js" "$SRC/sample.json" "$SRC/fonts" "$APP/"
+  cp -r "$SRC/index.html" "$SRC/style.css" "$SRC/app.js" "$SRC/sample.json" "$SRC/icon.png" "$SRC/fonts" "$APP/"
 fi
 
 cat > "$BIN/qcm" <<'LAUNCHER'
