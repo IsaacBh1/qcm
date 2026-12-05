@@ -1,0 +1,28 @@
+{
+  "title": "Linux and web basics",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which command lists the files of a folder?",
+      "type": "single",
+      "options": [{ "1": "cd" }, { "2": "ls" }, { "3": "pwd" }]
+    },
+    {
+      "id": 2,
+      "question": "Which of these are programming languages?",
+      "type": "multiple",
+      "options": [{ "1": "JavaScript" }, { "2": "HTML" }, { "3": "Dart" }, { "4": "PNG" }]
+    },
+    {
+      "id": 3,
+      "question": "What does CSS control?",
+      "type": "single",
+      "options": [{ "1": "The style of a page" }, { "2": "The database" }, { "3": "The network" }]
+    }
+  ],
+  "answers": [
+    { "id": 1, "answers": ["2"] },
+    { "id": 2, "answers": ["1", "3"] },
+    { "id": 3, "answers": ["1"] }
+  ]
+}

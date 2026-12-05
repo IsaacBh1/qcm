@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QCM Notebook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="sheet">
+    <header>
+      <h1>My QCM notebook</h1>
+    </header>
+
+    <section id="home">
+      <p><button type="button" id="copy">copy JSON instructions for my AI</button> <span id="copied" class="pencil" role="status"></span></p>
+      <details class="hintbox">
+        <summary>see how the JSON must look</summary>
+        <pre id="prompt">Create a QCM from the lesson I give you.
+Reply with valid JSON only: no text before or after, no code fences, no comments.
+
+Use exactly this structure:
+{
+  "title": "Name of the exam",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Text of a question with one correct answer",
+      "type": "single",
+      "options": [{"1": "first"}, {"2": "second"}, {"3": "third"}]
+    },
+    {
+      "id": 2,
+      "question": "Text of a question with several correct answers",
+      "type": "multiple",
+      "options": [{"1": "first"}, {"2": "second"}, {"3": "third"}, {"4": "fourth"}]
+    }
+  ],
+  "answers": [
+    {"id": 1, "answers": ["2"]},
+    {"id": 2, "answers": ["1", "3"]}
+  ]
+}
+
+Rules:
+- every question has a unique number "id"
+- "type" is "single" or "multiple"
+- each option is an object with one key, its number as a string
+- at least 2 options per question
+- "answers" comes at the end, with one entry for every question id
+- "answers" lists option numbers as strings; "single" has exactly one
+
+Lesson:
+(paste your lesson here)</pre>
+      </details>
+      <p>Open a question file (.json) to start.</p>
+      <label id="drop" class="drop">
+        <input type="file" id="file" accept=".json,application/json">
+        <span>choose a file, or drop it here</span>
+      </label>
+      <label class="line"><input type="checkbox" id="shuffle"> shuffle questions and options</label>
+      <p id="error" class="red" role="alert"></p>
+    </section>
+
+    <section id="quiz" hidden>
+      <h2 id="quizTitle" dir="auto"></h2>
+      <p id="progress" class="pencil"></p>
+      <form id="form"></form>
+      <p class="actions">
+        <button type="button" id="finish">hand in my paper</button>
+        <button type="button" id="quit" class="quiet">close this file</button>
+      </p>
+    </section>
+
+    <section id="results" hidden>
+      <h2>Correction</h2>
+      <p class="score red" id="score"></p>
+      <p id="summary"></p>
+      <p class="actions">
+        <button type="button" id="toggle" class="quiet"></button>
+        <button type="button" id="redoWrong">redo my mistakes</button>
+        <button type="button" id="redoAll">start again</button>
+        <button type="button" id="another" class="quiet">open another file</button>
+      </p>
+      <div id="review"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
