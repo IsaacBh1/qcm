@@ -34,7 +34,8 @@ Plain HTML, CSS, and JavaScript — no server, no build step.
       style.css     notebook paper design
       app.js        file reading, quiz, correction
       sample.json   example question file
-      install.sh    creates the "qcm" command
+      icon.png      browser tab icon
+      install.sh    creates the "qcm" command (Linux)
       fonts/        Kalam and Caveat handwriting fonts
       screenshots/  app screenshots
 
@@ -54,6 +55,25 @@ zsh users: use `~/.zshrc` instead.
 
 To update after editing the code, run `bash install.sh` again.  
 To uninstall: `rm -r ~/qcm-app ~/.local/bin/qcm`
+
+## Install (Windows)
+
+Windows does not need the Linux installer. You can use the app online or run it offline.
+
+### Use the online app
+
+Open <https://isaacbh1.github.io/qcm/> in Edge, Chrome, or Firefox.
+
+### Run it offline
+
+1. On GitHub, click **Code → Download ZIP**, then extract the ZIP.
+2. Open the extracted folder and double-click `index.html`.
+3. If Windows asks which app to use, choose Edge, Chrome, or Firefox.
+4. Optional: right-click `index.html` → **Show more options** → **Send to** → **Desktop (create shortcut)**.
+
+Keep `index.html`, `style.css`, `app.js`, `icon.png`, and the `fonts` folder together. Do not run `install.sh` on Windows — `install.sh` and the `qcm` command are Linux-only.
+
+To update, download the latest ZIP and replace the old files. Timer and answer progress are kept in the browser's local storage; clearing site data resets them.
 
 ## JSON format
 
