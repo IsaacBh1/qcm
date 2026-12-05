@@ -227,3 +227,20 @@ $("another").addEventListener("click", goHome);
 window.addEventListener("beforeunload", (e) => {
   if (!$("quiz").hidden && answeredCount()) e.preventDefault();
 });
+
+/* ---------- night mode ---------- */
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $("theme").textContent = theme === "dark" ? "day mode" : "night mode";
+}
+
+let savedTheme = null;
+try { savedTheme = localStorage.getItem("qcm-theme"); } catch {}
+setTheme(savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+
+$("theme").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(next);
+  try { localStorage.setItem("qcm-theme", next); } catch {}
+});

@@ -94,3 +94,24 @@ button.quiet { border-color: transparent; text-decoration: underline; font-weigh
 .hintbox { margin-bottom: var(--row); }
 .hintbox summary { font-weight: 700; cursor: pointer; }
 .hintbox pre { font: 15px/var(--row) ui-monospace, "DejaVu Sans Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+
+/* night mode */
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0 16px; }
+header button { margin-bottom: 0; }
+:root[data-theme="dark"] {
+  --paper: #171a23;
+  --rule: #2b3347;
+  --margin: #7d4249;
+  --ink: #dbe2ff;
+  --pencil: #9aa0b0;
+  --red: #ff7b7b;
+  --green: #6fd68f;
+  color-scheme: dark;
+}
+:root[data-theme="dark"] .sheet::after { background-image: radial-gradient(circle at 11px 11px, #05060a 10px, transparent 11px); }
+:root[data-theme="dark"] .drop:hover,
+:root[data-theme="dark"] .drop.over,
+:root[data-theme="dark"] .drop:focus-within,
+:root[data-theme="dark"] button:hover { background: #4a4320; }
+:root[data-theme="dark"] .option input:checked + span { background: linear-gradient(transparent 20%, #4a4320 20% 85%, transparent 85%); }
+input:checked::after { color: var(--ink); }
