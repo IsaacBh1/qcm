@@ -83,6 +83,7 @@ function shuffled(list) {
 function show(name) {
   for (const id of ["home", "quiz", "results"]) $(id).hidden = id !== name;
   window.scrollTo(0, 0);
+  save();
 }
 
 function questionBlock(q, index) {
@@ -224,9 +225,6 @@ $("redoWrong").addEventListener("click", () => start(current.filter((q) => !isRi
 $("redoAll").addEventListener("click", () => start(quiz.questions));
 $("another").addEventListener("click", goHome);
 
-window.addEventListener("beforeunload", (e) => {
-  if (!$("quiz").hidden && answeredCount()) e.preventDefault();
-});
 
 /* ---------- night mode ---------- */
 
@@ -244,3 +242,53 @@ $("theme").addEventListener("click", () => {
   setTheme(next);
   try { localStorage.setItem("qcm-theme", next); } catch {}
 });
+
+/* ---------- saving progress ---------- */
+
+const SAVE_KEY = "qcm-progress";
+
+function save() {
+  try {
+    if (!quiz) return localStorage.removeItem(SAVE_KEY);
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      quiz,
+      current,
+      picks: [...picks].map(([id, set]) => [id, [...set]]),
+      view: $("results").hidden ? "quiz" : "results",
+      showAll,
+      shuffle: $("shuffle").checked,
+    }));
+  } catch {} // storage blocked or full: the quiz still works
+}
+
+function restore() {
+  try {
+    const data = JSON.parse(localStorage.getItem(SAVE_KEY));
+    if (!data) return;
+    quiz = data.quiz;
+    $("shuffle").checked = false;   // keep the saved order
+    start(data.current);
+    $("shuffle").checked = data.shuffle;
+    picks = new Map(data.picks.map(([id, list]) => [id, new Set(list)]));
+    [...$("form").children].forEach((block, i) => {
+      const chosen = picks.get(current[i].id);
+      block.querySelectorAll("input").forEach((n) => { n.checked = chosen.has(n.value); });
+    });
+    updateProgress();
+    if (data.view === "results") {
+      showAll = data.showAll;
+      renderResults();
+      show("results");
+    } else {
+      save();
+    }
+  } catch {
+    quiz = null;                    // damaged save: start clean
+    show("home");
+  }
+}
+
+$("form").addEventListener("change", save);
+$("toggle").addEventListener("click", save);
+$("shuffle").addEventListener("change", save);
+restore();
