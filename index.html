@@ -38,8 +38,8 @@ Use exactly this structure:
     }
   ],
   "answers": [
-    {"id": 1, "answers": ["2"]},
-    {"id": 2, "answers": ["1", "3"]}
+    {"id": 1, "answers": ["2"], "explanation": "Why this is correct"},
+    {"id": 2, "answers": ["1", "3"], "explanation": "Why these are correct"}
   ]
 }
 
@@ -50,6 +50,8 @@ Rules:
 - at least 2 options per question
 - "answers" comes at the end, with one entry for every question id
 - "answers" lists option numbers as strings; "single" has exactly one
+- give every answer a short "explanation" saying why it is correct
+- do not mention option numbers in explanations
 
 Lesson:
 (paste your lesson here)</pre>
@@ -60,12 +62,15 @@ Lesson:
         <span>choose a file, or drop it here</span>
       </label>
       <label class="line"><input type="checkbox" id="shuffle"> shuffle questions and options</label>
+      <label class="line"><input type="checkbox" id="timed" role="switch"> timed quiz</label>
+      <label class="line" id="durationRow" hidden>duration in minutes <input type="number" id="minutes" min="1" max="600" value="30"></label>
       <p id="error" class="red" role="alert"></p>
     </section>
 
     <section id="quiz" hidden>
       <h2 id="quizTitle" dir="auto"></h2>
       <p id="progress" class="pencil"></p>
+      <p id="clock" class="red" role="timer" hidden></p>
       <form id="form"></form>
       <p class="actions">
         <button type="button" id="finish">hand in my paper</button>

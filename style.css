@@ -115,3 +115,14 @@ header button { margin-bottom: 0; }
 :root[data-theme="dark"] button:hover { background: #4a4320; }
 :root[data-theme="dark"] .option input:checked + span { background: linear-gradient(transparent 20%, #4a4320 20% 85%, transparent 85%); }
 input:checked::after { color: var(--ink); }
+
+/* timer */
+#clock { position: sticky; top: 0; z-index: 1; font-weight: 700; background: var(--paper); }
+#timed { width: 40px; height: 22px; margin-top: 5px; border-radius: 11px; display: block; position: relative; }
+#timed::after, #timed:checked::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); transform: none; transition: left .15s; }
+#timed:checked { background: #e8b800; }
+#timed:checked::after { left: 20px; }
+#minutes { width: 90px; height: 28px; font: inherit; line-height: 24px; text-align: center; color: var(--ink); background: var(--paper); border: 0; border-bottom: 2px solid var(--ink); }
+
+/* explanation */
+.why { margin-left: 32px; color: var(--pencil); white-space: pre-wrap; overflow-wrap: anywhere; }

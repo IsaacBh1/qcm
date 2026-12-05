@@ -6,6 +6,7 @@ let quiz = null;      // the whole file, cleaned
 let current = [];     // questions of the running attempt
 let showAll = false;  // results: all questions or only mistakes
 let picks = new Map();// question id -> Set of chosen option ids
+let deadline = null;  // end time of a timed quiz, or null
 
 /* ---------- reading and checking the file ---------- */
 
@@ -20,11 +21,13 @@ function parseQuiz(raw) {
     throw new Error('The file needs an "answers" list at the end.');
 
   const key = new Map();
+  const why = new Map();
   for (const a of data.answers) {
     if (!a || a.id === undefined || !Array.isArray(a.answers))
       throw new Error('Each answer must look like {"id": 1, "answers": ["2"]}.');
     if (key.has(String(a.id))) throw new Error(`Answer ${a.id} appears twice.`);
     key.set(String(a.id), [...new Set(a.answers.map(String))]);
+    if (typeof a.explanation === "string") why.set(String(a.id), a.explanation.trim());
   }
 
   const seen = new Set();
@@ -57,7 +60,7 @@ function parseQuiz(raw) {
     if (q.type === "single" && correct.length !== 1)
       throw new Error(`${where} is "single" but has ${correct.length} correct answers.`);
 
-    return { id, number: i + 1, text: q.question, type: q.type, options, correct };
+    return { id, number: i + 1, text: q.question, type: q.type, options, correct, explanation: why.get(id) || "" };
   });
 
   return { title: typeof data.title === "string" ? data.title : "", questions };
@@ -117,6 +120,7 @@ function start(questions) {
   }));
   updateProgress();
   show("quiz");
+  startTimer();
 }
 
 const answeredCount = () => [...picks.values()].filter((s) => s.size).length;
@@ -133,9 +137,9 @@ function isRight(q) {
   return chosen.size === q.correct.length && q.correct.every((c) => chosen.has(c));
 }
 
-function finish() {
+function finish(timeUp) {
   const missing = current.length - answeredCount();
-  if (missing && !confirm(`${missing} question(s) without an answer. Hand in anyway?`)) return;
+  if (timeUp !== true && missing && !confirm(`${missing} question(s) without an answer. Hand in anyway?`)) return;
   showAll = false;
   renderResults();
   show("results");
@@ -170,6 +174,7 @@ function renderResults() {
           el("span", { className: "label", dir: "auto", textContent: o.text }),
           el("span", { className: "note", textContent: note ? `  (${note})` : "" }))));
     }
+    if (q.explanation) block.append(el("p", { className: "why", dir: "auto", textContent: "Why: " + q.explanation }));
     return block;
   }));
 }
@@ -257,6 +262,9 @@ function save() {
       view: $("results").hidden ? "quiz" : "results",
       showAll,
       shuffle: $("shuffle").checked,
+      deadline,
+      timed: $("timed").checked,
+      minutes: $("minutes").value,
     }));
   } catch {} // storage blocked or full: the quiz still works
 }
@@ -267,8 +275,13 @@ function restore() {
     if (!data) return;
     quiz = data.quiz;
     $("shuffle").checked = false;   // keep the saved order
+    $("timed").checked = false;
     start(data.current);
     $("shuffle").checked = data.shuffle;
+    deadline = data.deadline || null;
+    $("timed").checked = !!data.timed;
+    $("minutes").value = data.minutes || 30;
+    $("durationRow").hidden = !data.timed;
     picks = new Map(data.picks.map(([id, list]) => [id, new Set(list)]));
     [...$("form").children].forEach((block, i) => {
       const chosen = picks.get(current[i].id);
@@ -282,6 +295,7 @@ function restore() {
     } else {
       save();
     }
+    tick();
   } catch {
     quiz = null;                    // damaged save: start clean
     show("home");
@@ -292,3 +306,30 @@ $("form").addEventListener("change", save);
 $("toggle").addEventListener("click", save);
 $("shuffle").addEventListener("change", save);
 restore();
+
+/* ---------- timer ---------- */
+
+function startTimer() {
+  const minutes = Math.max(1, Math.floor(Number($("minutes").value)) || 30);
+  deadline = $("timed").checked ? Date.now() + minutes * 60000 : null;
+  save();
+  tick();
+}
+
+function tick() {
+  $("clock").hidden = !deadline;
+  if (!deadline || $("quiz").hidden) return;
+  const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  const seconds = String(left % 60).padStart(2, "0");
+  $("clock").textContent = `time left: ${Math.floor(left / 60)}:${seconds}`;
+  if (left === 0) {
+    deadline = null;
+    finish(true);
+    $("summary").textContent = "Time is up. " + $("summary").textContent;
+  }
+}
+
+$("timed").addEventListener("change", () => {
+  $("durationRow").hidden = !$("timed").checked;
+});
+setInterval(tick, 250);
