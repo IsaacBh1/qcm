@@ -14,6 +14,7 @@
   --pencil: #5f626b;
   --red: #c0262c;
   --green: #1f7a3d;
+  --missed: #0b63c5;
   --gutter: 84px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -79,6 +80,7 @@ button.quiet { border-color: transparent; text-decoration: underline; font-weigh
 .mark { flex: none; width: 20px; font: 700 28px/var(--row) Caveat, cursive; text-align: center; }
 .answer.good { color: var(--green); }
 .answer.bad { color: var(--red); }
+.answer.missed { color: var(--missed); }
 .answer.bad .label { text-decoration: line-through; }
 .note { color: var(--pencil); font-size: 16px; }
 
@@ -106,6 +108,7 @@ header button { margin-bottom: 0; }
   --pencil: #9aa0b0;
   --red: #ff7b7b;
   --green: #6fd68f;
+  --missed: #7cc4ff;
   color-scheme: dark;
 }
 :root[data-theme="dark"] .sheet::after { background-image: radial-gradient(circle at 11px 11px, #05060a 10px, transparent 11px); }

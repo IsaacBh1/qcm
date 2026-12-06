@@ -167,7 +167,7 @@ function renderResults() {
       let symbol = "", cls = "", note = "";
       if (picked && correct) [symbol, cls, note] = ["✓", "good", "your answer, correct"];
       else if (picked) [symbol, cls, note] = ["✗", "bad", "your answer, wrong"];
-      else if (correct) [symbol, cls, note] = ["→", "good", "correct answer, you missed it"];
+      else if (correct) [symbol, cls, note] = ["○", "missed", "correct answer, you missed it"];
       block.append(el("div", { className: `option answer ${cls}` },
         el("span", { className: "mark", textContent: symbol }),
         el("span", {},
